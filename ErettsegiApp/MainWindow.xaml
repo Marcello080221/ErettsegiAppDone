@@ -1,0 +1,66 @@
+﻿<Window x:Class="ErettsegiApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Érettségi Nyilvántartó" Height="500" Width="850">
+    <TabControl>
+        <TabItem Header="Adminisztráció">
+            <Grid Margin="10">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="250"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Margin="5">
+                    <GroupBox Header="Új Tantárgy">
+                        <StackPanel Margin="5">
+                            <Label Content="Név:"/>
+                            <TextBox x:Name="txtTantargyNev" Margin="0,0,0,5"/>
+                            <Label Content="Írásbeli pont:"/>
+                            <TextBox x:Name="txtIrasbeliPont" Margin="0,0,0,5"/>
+                            <Button Content="Mentés" Click="AddTantargy_Click" Background="LightBlue"/>
+                        </StackPanel>
+                    </GroupBox>
+
+                    <GroupBox Header="Új Tétel" Margin="0,10,0,0">
+                        <StackPanel Margin="5">
+                            <Label Content="Tétel címe:"/>
+                            <TextBox x:Name="txtTetelCim" Margin="0,0,0,5"/>
+                            <Label Content="Leírás:"/>
+                            <TextBox x:Name="txtTetelLeiras" Height="60" AcceptsReturn="True" Margin="0,0,0,5"/>
+                            <Button Content="Hozzáadás" Click="AddTetel_Click" Background="LightGreen"/>
+                        </StackPanel>
+                    </GroupBox>
+                </StackPanel>
+
+                <DataGrid Grid.Column="1" x:Name="dgTantargyak" AutoGenerateColumns="False" 
+                          SelectionChanged="DgTantargyak_SelectionChanged" Margin="5" IsReadOnly="True">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Tantárgy" Binding="{Binding Nev}" Width="*"/>
+                        <DataGridTextColumn Header="Írásbeli pont" Binding="{Binding IrasbeliPont}" Width="100"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </TabItem>
+
+        <TabItem Header="Tanulási Napló">
+            <DockPanel Margin="10">
+                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,10">
+                    <TextBlock x:Name="lblStat" FontWeight="Bold" FontSize="14" VerticalAlignment="Center" Text="Statisztika: -"/>
+                    <Button Content="JSON Export" Click="ExportJson_Click" Margin="20,0,0,0" Padding="10,2"/>
+                </StackPanel>
+
+                <ListBox x:Name="lbTetelyek">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel Orientation="Horizontal" Margin="2">
+                                <CheckBox IsChecked="{Binding Megtanulva}" Checked="TetelStatusChanged" Unchecked="TetelStatusChanged" VerticalAlignment="Center"/>
+                                <TextBlock Text="{Binding Cim}" Margin="10,0" Width="250" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                                <TextBlock Text="{Binding MegtanulvaDatuma, StringFormat={}{0:yyyy.MM.dd HH:mm}}" Foreground="Gray" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </DockPanel>
+        </TabItem>
+    </TabControl>
+</Window>
